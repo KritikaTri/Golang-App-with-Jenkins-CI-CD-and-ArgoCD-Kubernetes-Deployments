@@ -1,0 +1,46 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: go-gitops-app
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: go-gitops-app
+  template:
+    metadata:
+      labels:
+        app: go-gitops-app
+    spec:
+      containers:
+        - name: app
+          image: YOUR_DOCKERHUB_USERNAME/go-gitops-app:1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+  strategy:
+    canary:
+      steps:
+        - setWeight: 10
+        - pause: {}
+        - setWeight: 25
+        - pause:
+            duration: 10s
+        - setWeight: 50
+        - pause:
+            duration: 10s
+        - setWeight: 100
+  revisionHistoryLimit: 2
