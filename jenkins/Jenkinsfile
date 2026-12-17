@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     environment {
+        PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
         DOCKERHUB_REPOSITORY = 'kritipa/go-gitops-app'
         TARGET_BRANCH = 'main'
         SKIP_PIPELINE = 'false'
