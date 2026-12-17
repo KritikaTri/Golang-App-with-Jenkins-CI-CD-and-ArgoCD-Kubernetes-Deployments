@@ -49,6 +49,8 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
                     sh '''
                         export IMAGE_NAME="${DOCKERHUB_REPOSITORY}:${BUILD_NUMBER}"
+                        export DOCKER_HOST="unix://$(/opt/homebrew/bin/podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
+                        unset DOCKER_CONTEXT
                         printf '%s' "$DOCKER_PASSWORD" | /opt/homebrew/bin/docker login --username "$DOCKER_USERNAME" --password-stdin
                         /opt/homebrew/bin/docker build --tag "$IMAGE_NAME" go-app
                         /opt/homebrew/bin/docker push "$IMAGE_NAME"
