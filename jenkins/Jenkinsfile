@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_REPOSITORY = 'YOUR_DOCKERHUB_USERNAME/go-gitops-app'
+        DOCKERHUB_REPOSITORY = 'kritipa/go-gitops-app'
         TARGET_BRANCH = 'main'
         SKIP_PIPELINE = 'false'
     }
