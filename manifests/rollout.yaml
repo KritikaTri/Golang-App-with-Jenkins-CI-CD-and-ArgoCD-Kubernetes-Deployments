@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: kritipa/go-gitops-app:6
+          image: kritipa/go-gitops-app:7
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
