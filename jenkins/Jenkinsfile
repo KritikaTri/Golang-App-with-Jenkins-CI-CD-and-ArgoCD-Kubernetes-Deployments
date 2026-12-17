@@ -68,7 +68,7 @@ pipeline {
                 script {
                     sh '''
                         export IMAGE_NAME="${DOCKERHUB_REPOSITORY}:${BUILD_NUMBER}"
-                        sed -i '' "s|image: .*go-gitops-app:[^[:space:]]*|image: ${IMAGE_NAME}|" manifests/rollout.yaml
+                        sed -i '' "s|image:.*|image: ${IMAGE_NAME}|" manifests/rollout.yaml
                         git config user.name "CI Automation"
                         git config user.email "ci-automation@example.invalid"
                         git add manifests/rollout.yaml
